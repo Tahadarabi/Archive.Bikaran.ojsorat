@@ -1,0 +1,43 @@
+body{
+    background-color: rgb(38, 38, 38);
+}
+.Toolbar{
+    background-color: green;
+}
+.BTN1{
+    margin: 10px;
+    background-color: lime;
+}
+.name{
+    margin-top: 1%;
+    background-color: aqua;
+    text-align: center;
+    font-size: large;
+    border: 2px solid black;
+}
+.Itemes{
+    margin-top: 1%;
+    background-color: blue;
+    text-align: center;
+    border: 3px solid black;
+}
+.BTN2{
+    margin: 10px;
+    background-color: darkcyan;
+    padding: 1rem 1rem;
+}
+.Upload{
+    margin-top: 1%;
+    background-color: blue;
+}
+.BTN3{
+    margin: 10px;
+    background-color: aqua;
+}
+.BTN4{
+    margin-top: 1%;
+}
+.FFlogo{
+    width: 40px;
+    height: 40px;
+}

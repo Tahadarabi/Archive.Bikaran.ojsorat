@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آرشیو بیکران | فایل ها</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="Toolbar">
+        <button class="BTN1"onclick="window.location.href='/upload'">Upload|آپلود</button>
+        <button class="BTN1">Favorites|علاقه مندی ها</button>
+        <button class="BTN1"onclick="window.location.href='/home'">Home|خانه</button>
+    </div>
+    <div class="Itemes">
+        <button class="BTN2"onclick="window.location.href='/Documents'">Document|کتابها و اسناد</button>
+        <button class="BTN2"onclick="window.location.href='/Videos'">Pictures_Videos|تصویر و ویدیو</button>
+        <button class="BTN2"onclick="window.location.href='/Music'">Music|آهنگ و صوتی</button>
+        <button class="BTN2"onclick="window.location.href='/softwear_&_os'">softwear_&_os|نرم افزار و سیستم عامل</button>
+        <button class="BTN2"onclick="window.location.href='/otherfile'">OtherFile|دیگر</button>
+        <button class="BTN2"onclick="window.location.href='/allfile'">AllFile|همه باهم</button>
+    </div>
+    <div class="files">
+        {%for item in items%}
+            {%if item.typeF==True%}
+                <button class="BTN4"onclick="window.location.href='{{item.address}}'"><img class="FFlogo" src="/static/folder.png"/>{{item.name}}</button>
+            {%else%}
+                <button class="BTN4"onclick="window.location.href='/fileview/{{item.address}}'"><img class="FFlogo" src="/static/file.png"/>{{item.name}}</button>
+            {%endif%}
+        {%endfor%}
+        
+    </div>
+</body>
+</html>
