@@ -8,17 +8,17 @@
 </head>
 <body>
     <div class="Toolbar">
-        <button class="BTN1"onclick="window.location.href='/upload'">Upload|آپلود</button>
-        <button class="BTN1">Favorites|علاقه مندی ها</button>
-        <button class="BTN1"onclick="window.location.href='/home'">Home|خانه</button>
+        <button class="BTN1"onclick="window.location.href='/upload'"><img class="BTN1icon" src="/static/upload.png"/></button>
+        <button class="BTN1"><img class="BTN1icon" src="/static/star.png"/></button>
+        <button class="BTN1"onclick="window.location.href='/home'"><img class="BTN1icon" src="/static/home.png"/></button>
     </div>
     <div class="Itemes">
-        <button class="BTN2"onclick="window.location.href='/Documents'">Document|کتابها و اسناد</button>
-        <button class="BTN2"onclick="window.location.href='/Videos'">Pictures_Videos|تصویر و ویدیو</button>
-        <button class="BTN2"onclick="window.location.href='/Music'">Music|آهنگ و صوتی</button>
-        <button class="BTN2"onclick="window.location.href='/softwear_&_os'">softwear_&_os|نرم افزار و سیستم عامل</button>
-        <button class="BTN2"onclick="window.location.href='/otherfile'">OtherFile|دیگر</button>
-        <button class="BTN2"onclick="window.location.href='/allfile'">AllFile|همه باهم</button>
+        <button class="BTN2"onclick="window.location.href='/Documents'"><img class="cat" src="/static/Document.png"/></button>
+        <button class="BTN2"onclick="window.location.href='/Videos'"><img class="cat" src="/static/Pictures_Videos.png"/></button>
+        <button class="BTN2"onclick="window.location.href='/Music'"><img class="cat" src="/static/Music.png"/></button>
+        <button class="BTN2"onclick="window.location.href='/softwear_&_os'"><img class="cat" src="/static/softwear_&_os.png"/></button>
+        <button class="BTN2"onclick="window.location.href='/otherfile'"><img class="cat" src="/static/OtherFile.png"/></button>
+        <button class="BTN2"onclick="window.location.href='/allfile'"><img class="cat" src="/static/AllFile.png"/></button>
     </div>
     <div class="files">
         {%for item in items%}

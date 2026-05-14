@@ -1,43 +1,49 @@
 body{
     background-color: rgb(38, 38, 38);
 }
-.Toolbar{
-    background-color: green;
-}
+.Toolbar
 .BTN1{
-    margin: 10px;
-    background-color: lime;
+    margin: 5px;
+    background-color: rgb(65, 75, 255);
 }
 .name{
     margin-top: 1%;
-    background-color: aqua;
+    background-color: rgb(94, 200, 198);
     text-align: center;
     font-size: large;
     border: 2px solid black;
 }
 .Itemes{
-    margin-top: 1%;
-    background-color: blue;
+    margin-top: 0.5%;
+    background-color: rgb(21, 31, 88);
     text-align: center;
     border: 3px solid black;
 }
 .BTN2{
     margin: 10px;
-    background-color: darkcyan;
+    background-color: teal;
     padding: 1rem 1rem;
 }
 .Upload{
     margin-top: 1%;
-    background-color: blue;
+    background-color: rgb(79, 163, 168);
 }
 .BTN3{
     margin: 10px;
-    background-color: aqua;
+    background-color: rgb(0, 76, 255);
 }
 .BTN4{
     margin-top: 1%;
 }
 .FFlogo{
     width: 40px;
-    height: 40px;
+    height: 50px;
+}
+.cat{
+    width: 50px;
+    height: 50px;
+}
+.BTN1icon{
+    width: 30px;
+    height: 30px;
 }
