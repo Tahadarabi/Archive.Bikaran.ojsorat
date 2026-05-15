@@ -13,6 +13,20 @@ def scaner(url):
             tf=False
         file_info.append({'name':name,'typeF':tf,'address':os.path.join(url+'/',item)})
     return file_info
+#scaner format file=================================
+def formats(url):
+    filename=url.rsplit('.',1)[-1].lower()
+    if filename in ['mp3','m4a']:
+        format='audio'
+    elif filename in ['mp4','mkv']:
+        format='video'
+    elif filename in ['pdf']:
+        format='doc'
+    elif filename in ['png','jpg']:
+        format='image'
+    else:
+        format='unc'
+    return format
 ws=Flask(__name__)
 @ws.route("/")
 def index():
@@ -53,6 +67,15 @@ def Folders(url=""):
 @ws.route("/fileview/<path:url>")
 def Files(url=""):
     return send_file(os.path.join("/home/taha",url),as_attachment=False)
+@ws.route("/player/<path:url>")
+def player(url=""):
+    format=formats(url)
+    size=os.path.getsize(os.path.join("/home/taha",url))
+    size=size//1048576
+    return render_template('fileview.html',url=url,format=format,size=size)
+@ws.route("/danload/<path:url>")
+def danload(url=""):
+    return send_file(os.path.join("/home/taha",url),as_attachment=True)
 @ws.route("/upload")
 def Upload():
     return render_template('upload.html')

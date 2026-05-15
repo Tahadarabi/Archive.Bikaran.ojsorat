@@ -47,3 +47,16 @@ body{
     width: 30px;
     height: 30px;
 }
+.link{
+    margin-left: 5%;
+    color: white;
+}
+.panel{
+    margin-top: 0%;
+}
+.BTN5{
+    background-color: aqua;
+}
+.size{
+    color: white;
+}

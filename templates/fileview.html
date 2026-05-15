@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آشیو بیکران | فایل</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="Toolbar">
+        <button class="BTN1"onclick="window.location.href='/upload'"><img class="BTN1icon" src="/static/upload.png"/></button>
+        <button class="BTN1"><img class="BTN1icon" src="/static/star.png"/></button>
+        <button class="BTN1"onclick="window.location.href='/home'"><img class="BTN1icon" src="/static/home.png"/></button>
+    </div>
+    <div>
+        {%if format=='video'%}
+            <video width="100%" controls>
+                <source src="/fileview/{{url}}">
+            </video>
+        {%elif format=='audio'%}
+            <audio controls>
+                <source src="/fileview/{{url}}">
+            </audio>
+        {%elif format=='image'%}
+            <img src="/fileview/{{url}}" width="100%" controls>
+        {%elif format=='doc'%}
+            <iframe src="/fileview/{{url}}" controls></iframe>
+        {%else%}
+            <h3>فرمت قابل نمایش نیست آنرا دانلود کنید</h3>
+        {%endif%}
+    </div>
+    <div class="panel">
+        <button class="BTN5"onclick="window.location.href='/fileview/{{url}}'">پخش با پلیر ساده</button>
+        <button class="BTN5"onclick="window.location.href='/danload/{{url}}'"><img class="BTN1icon" src="/static/upload.png"/></button>
+    </div>
+    <div class="filedata">
+        <h5 class="size">size={{size}} MB</h5>
+    </div>
+</body>
+</html>

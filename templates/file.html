@@ -25,10 +25,9 @@
             {%if item.typeF==True%}
                 <button class="BTN4"onclick="window.location.href='{{item.address}}'"><img class="FFlogo" src="/static/folder.png"/>{{item.name}}</button>
             {%else%}
-                <button class="BTN4"onclick="window.location.href='/fileview/{{item.address}}'"><img class="FFlogo" src="/static/file.png"/>{{item.name}}</button>
+                <button class="BTN4"onclick="window.location.href='/player/{{item.address}}'"><img class="FFlogo" src="/static/file.png"/>{{item.name}}</button>
             {%endif%}
         {%endfor%}
-        
     </div>
 </body>
 </html>
