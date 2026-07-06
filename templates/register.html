@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آرشیو بیکران|ورود</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="Toolbar">
+        <button class="BTN1"onclick="window.location.href='/upload'"><img class="BTN1icon" src="/static/upload.png"/></button>
+        <button class="BTN1"><img class="BTN1icon" src="/static/star.png"/></button>
+        <button class="BTN1"onclick="window.location.href='/home'"><img class="BTN1icon" src="/static/home.png"/></button>
+    </div>
+    <form action="/adduser" method="post">
+        <div class="RegisterBar">
+            <h2 class="BTN6">register,ثبت نام</h2>
+            <input class="BTN6" type="text" name="username" placeholder="username,نام کاربری"/>
+            <input class="BTN6" type="password" name="password" placeholder="password,رمز"/>
+            <input class="BTN6" type="password" name="passwordR" placeholder="repetition password,تکرار رمز"/>
+            <input class="BTN6" type="submit" name="send" value="send,ارسال"/>
+            <a class="link" href="/login">login,حساب دارید!؟وارد شوید</a>
+        </div>
+    </form>
+    
