@@ -65,19 +65,19 @@ body{
     flex-direction: column;
     background-color: rgb(52, 113, 203);
     width: 20%;
-    height: 400px;
+    height: 300px;
     margin: auto;
     margin-top: 2%;
 }
 .BTN6{
-    margin: 10%;
+    margin: 5%;
 }
 .RegisterBar{
     display: flex;
     flex-direction: column;
     background-color: rgb(41, 185, 91);
     width: 25%;
-    height: 500px;
+    height: 520px;
     margin: auto;
     margin-top: 2%;
 }

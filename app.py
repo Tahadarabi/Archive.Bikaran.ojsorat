@@ -17,6 +17,18 @@ def scaner(url):
             tf=False
         file_info.append({'name':name,'typeF':tf,'address':os.path.join(url+'/',item)})
     return file_info
+#folde & file scaner for personal======================>
+def scanerP(url):
+    file_info.clear()
+    dir_address=os.path.join("/home/taha/Public/personalspace",url)
+    for item in os.listdir(dir_address):
+        name=item
+        if os.path.isdir(os.path.join(dir_address,item)):
+            tf=True
+        else:
+            tf=False
+        file_info.append({'name':name,'typeF':tf,'address':os.path.join('Public/personalspace/'+url+'/',item)})
+    return file_info
 #scaner format file=================================>
 def formats(url):
     filename=url.rsplit('.',1)[-1].lower()
@@ -41,7 +53,7 @@ class user(db.Model):
     id = db.Column(db.Integer,primary_key=True)
     username=db.Column(db.String,unique=True,nullable=False)
     paswd=db.Column(db.String,nullable=False)
-if not os.path.isfile('bikaran-ojsorat.db'):
+if not os.path.isfile('users.db'):
     with ws.app_context():
         db.create_all()
 @ws.route("/")
@@ -57,31 +69,15 @@ def home():
     return render_template('index.html',username=username)
 @ws.route("/<path:url>")
 def Folders(url=""):
-    UserI=request.cookies.get('UserI')
-    if UserI:
-        username=str(user.query.filter_by(id=UserI).first().username)
-    else:
-        username="register,login|ثبت نام,ورود"
-#dirs,file===================================>
     if url=='Documents':
         file_info=[{'name':'dadashreza','typeF':True,'address':'/Documents/dadashreza'},
 		           {'name':'Untitled.pdf','typeF':False,'address':'Documents/Untitled.pdf'},
                    {'name':'justforfun_persian.pdf','typeF':False,'address':'Documents/justforfun_persian.pdf'},
                    {'name':'کارت گرافیک های تایتان انویدیا.pdf','typeF':False,'address':'Documents/کارت گرافیک های تایتان انویدیا.pdf'}]
         return render_template("file.html",items=file_info)
-    #elif url=='pictures_videos':
-        #return redirect("/Videos")
-    #elif url=='music':
-        #return redirect("/Music")
-    #elif url=='installpakage_iso':
-        #return redirect("/softwear_&_os")
     elif url=='otherfile':
-        file_info=[{'name':'فایل های آپلود شده','typeF':True,'address':'/Public'}]
+        file_info=[{'name':'فایل های آپلود شده','typeF':True,'address':'Public/uploads'}]
         return render_template("file.html",items=file_info)
-    elif url=='allfile':
-        #file_info=[]
-        #return render_template("file.html",items=file_info)
-        return "<h1>فعلا به این بخش احتیاج نیست</h1>"
     elif url=='Videos/x orginal' or url=='Videos/Movies':
         return "<h1>اوپس!!!  |   متاسفانه اجازه ورود به پوشه را ندارید(احتمالا در حال تعمیر است)</h1>"
     else:
@@ -90,7 +86,20 @@ def Folders(url=""):
         else:
             ad=url.split('/',1)[1]
             file_info=scaner(ad)
-        return render_template("file.html",items=file_info,username=username)
+        return render_template("file.html",items=file_info)
+@ws.route("/personal/<path:url>")
+def personal_space(url=""):
+    UserI=request.cookies.get('UserI')
+    if UserI:
+        if not os.path.isdir(os.path.join('/home/taha/Public/personalspace/',url)):
+            os.mkdir(os.path.join('/home/taha/Public/personalspace/',url))
+        username=str(user.query.filter_by(id=UserI).first().username)
+        file_info=scanerP(url)
+        return render_template("filepersonal.html",items=file_info,username=username,dir=url)
+    else:
+        username="register,login|ثبت نام,ورود"
+        return redirect("/login")
+    
 @ws.route("/fileview/<path:url>")
 def Files(url=""):
     return send_file(os.path.join("/home/taha",url),as_attachment=False)
@@ -111,6 +120,16 @@ def savefile():
     fileupload=request.files["file"]
     fileupload.save(os.path.join("/home/taha/Public",fileupload.filename))
     return redirect("/upload")
+@ws.route("/personalupload")
+def PersonalUpload():
+    return render_template('personalupload.html')
+@ws.route("/personalsavefile",methods=['POST'])
+def Personalsavefile():
+    UserI=request.cookies.get('UserI')
+    username=str(user.query.filter_by(id=UserI).first().username)
+    fileupload=request.files["file"]
+    fileupload.save(os.path.join("/home/taha/Public/personalspace/",(os.path.join(username,fileupload.filename))))
+    return redirect("/personalupload")
 @ws.route("/login")
 def login():
     return render_template('login.html')
@@ -120,7 +139,7 @@ def login_user():
     UserP=request.form["password"]
     if user.query.filter_by(username=UserN).first():
         if UserP==user.query.filter_by(username=UserN).first().paswd:
-            res=make_response(redirect("/home"))
+            res=make_response(redirect("/personal/"+UserN))
             res.set_cookie('UserI',str(user.query.filter_by(username=UserN).first().id),expires=timeC,httponly=True,path='/')
             return res 
         else:
@@ -137,13 +156,9 @@ def add_user():
     if not user.query.filter_by(username=UserN).first():
         db.session.add(user(username=UserN,paswd=UserP))
         db.session.commit()
-        res=make_response(redirect("/home"))
+        res=make_response(redirect("/personal/"+UserN))
         res.set_cookie('UserI',str(user.query.filter_by(username=UserN).first().id),expires=timeC,httponly=True,path='/')
         return res
         
     else:
         return "<h1>نام کاربری تکراری است|The username is duplicate</h1>"
-@ws.route("/ddb")
-def DDB():
-    db.session.query(user).delete()
-    return redirect("/home")

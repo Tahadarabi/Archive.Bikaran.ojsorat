@@ -12,6 +12,7 @@
         <button class="BTN1"onclick="window.location.href='/upload'"><img class="BTN1icon" src="/static/upload.png"/></button>
         <button class="BTN1"><img class="BTN1icon" src="/static/star.png"/></button>
         <button class="BTN1"onclick="window.location.href='/home'"><img class="BTN1icon" src="/static/home.png"/></button>
+        <button class="BTN1"onclick="window.location.href='/personal/{{username}}'">Personal storage space|فضای ذخیره سازی شخصی</button>
     </div>
     <div class="Itemes">
         <button class="BTN2"onclick="window.location.href='/Documents'"><img class="cat" src="/static/Document.png"/></button>
@@ -19,7 +20,6 @@
         <button class="BTN2"onclick="window.location.href='/Music'"><img class="cat" src="/static/Music.png"/></button>
         <button class="BTN2"onclick="window.location.href='/softwear_&_os'"><img class="cat" src="/static/softwear_&_os.png"/></button>
         <button class="BTN2"onclick="window.location.href='/otherfile'"><img class="cat" src="/static/OtherFile.png"/></button>
-        <button class="BTN2"onclick="window.location.href='/allfile'"><img class="cat" src="/static/AllFile.png"/></button>
     </div>
     <div class="files">
         {%for item in items%}

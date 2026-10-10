@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آرشیو بیکران | فضای شخصی</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="Toolbar">
+        <button class="BTN1"onclick="window.location.href='/login'">{{username}}</button>
+        <button class="BTN1"onclick="window.location.href='/upload'"><img class="BTN1icon" src="/static/upload.png"/></button>
+        <button class="BTN1"><img class="BTN1icon" src="/static/star.png"/></button>
+        <button class="BTN1"onclick="window.location.href='/home'"><img class="BTN1icon" src="/static/home.png"/></button>
+    </div>
+    <div class="Itemes">
+        <button class="BTN2"onclick="window.location.href='/personalupload'"><img class="BTN1icon" src="/static/upload.png"/>آپلود|upload</button>
+    </div>
+    <div class="files">
+        {%for item in items%}
+            {%if item.typeF==True%}
+                <button class="BTN4"onclick="window.location.href='{{item.address}}'"><img class="FFlogo" src="/static/folder.png"/>{{item.name}}</button>
+            {%else%}
+                <button class="BTN4"onclick="window.location.href='/player/{{item.address}}'"><img class="FFlogo" src="/static/file.png"/>{{item.name}}</button>
+            {%endif%}
+        {%endfor%}
+    </div>
+</body>
+</html>
